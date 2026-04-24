@@ -2,7 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Alarm / scheduling -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
+    <!-- Ringing -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Background / foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <application
+        android:name=".TimerApplication"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -11,6 +29,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Timer">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -18,10 +37,81 @@
             android:theme="@style/Theme.Timer">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Full-screen alarm ringing activity shown on lockscreen -->
+        <activity
+            android:name=".alarm.ui.AlarmRingingActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Timer"
+            android:launchMode="singleInstance"
+            android:excludeFromRecents="true" />
+
+        <!-- Foreground service keeping countdown notifications alive -->
+        <service
+            android:name=".alarm.TimerForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="countdown_timer" />
+        </service>
+
+        <!-- Firebase Cloud Messaging service for webhook ingestion -->
+        <service
+            android:name=".webhook.TimerFirebaseMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Generic Intent webhook receiver (for local automation or other apps) -->
+        <receiver
+            android:name=".webhook.IntentReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jumi46.timer.ACTION_WEBHOOK" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Broadcast receiver fired by AlarmManager when a timer completes -->
+        <receiver
+            android:name=".alarm.AlarmReceiver"
+            android:exported="false" />
+
+        <!-- Reschedule alarms after device reboot -->
+        <receiver
+            android:name=".alarm.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Dismiss notification and timer from notification action -->
+        <receiver
+            android:name=".alarm.DismissReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jumi46.timer.ACTION_DISMISS" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Link and dismiss receiver for notification link button -->
+        <receiver
+            android:name=".alarm.LinkAndDismissReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.jumi46.timer.ACTION_LINK_AND_DISMISS" />
+            </intent-filter>
+        </receiver>
+
     </application>
 
 </manifest>
