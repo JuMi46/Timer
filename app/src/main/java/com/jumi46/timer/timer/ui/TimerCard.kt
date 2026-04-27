@@ -3,6 +3,7 @@
 package com.jumi46.timer.timer.ui
 
 import androidx.compose.foundation.background
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -58,7 +59,7 @@ fun TimerCard(
         if (replaceLocalhost && localhostReplacement.isNotBlank()) {
             url = url.replace("localhost", localhostReplacement, ignoreCase = true)
         }
-        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))
+        val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, url.toUri())
         context.startActivity(intent)
     }
     // Use tick for all time calculations so progress and display update live

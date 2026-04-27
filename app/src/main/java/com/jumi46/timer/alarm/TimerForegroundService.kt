@@ -1,4 +1,5 @@
 package com.jumi46.timer.alarm
+import androidx.core.net.toUri
 
 import android.app.Service
 import android.content.Context
@@ -91,7 +92,7 @@ class TimerForegroundService : Service() {
                         }
                         val linkIntent = PendingIntent.getActivity(
                             this@TimerForegroundService, timer.id.hashCode() + 1000,
-                            Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)),
+                            Intent(Intent.ACTION_VIEW, url.toUri()),
                             PendingIntent.FLAG_IMMUTABLE,
                         )
                         builder.addAction(android.R.drawable.ic_menu_view, timer.linkText.ifBlank { settings.linkButtonText }, linkIntent)
