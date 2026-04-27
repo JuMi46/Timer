@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 @Database(
     entities = [TimerEntity::class, NonceEntity::class],
-    version = 2,
+    version = 3,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -26,8 +26,8 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "timer_db"
                 )
-                .addMigrations(MIGRATION_1_2)
-                .build().also { INSTANCE = it }
+                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                 .build().also { INSTANCE = it }
             }
     }
 }
@@ -35,5 +35,11 @@ abstract class AppDatabase : RoomDatabase() {
 val MIGRATION_1_2 = object : Migration(1, 2) {
     override fun migrate(database: SupportSQLiteDatabase) {
         database.execSQL("ALTER TABLE timers ADD COLUMN pausedRemainingMs INTEGER")
+    }
+}
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(database: SupportSQLiteDatabase) {
+        database.execSQL("ALTER TABLE timers ADD COLUMN editable INTEGER NOT NULL DEFAULT 1")
     }
 }

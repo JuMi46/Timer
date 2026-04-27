@@ -26,7 +26,7 @@ class TimerUnitTest {
             length = 60L,
             completeTime = "2040-01-01T00:00:00Z",
             completeTimeInMs = now + 120_000,
-            message = "", link = "", linkText = "link",
+            message = "", link = "", linkText = "Open link",
             signature = "", timestamp = now, nonce = "n1",
         )
         assertEquals(now + 120_000, p.resolvedTargetMs())
@@ -41,7 +41,7 @@ class TimerUnitTest {
             length = 60L,
             completeTime = "2040-01-01T00:00:00Z",
             completeTimeInMs = null,
-            message = "", link = "", linkText = "link",
+            message = "", link = "", linkText = "Open link",
             signature = "", timestamp = 0L, nonce = "n2",
         )
         assertEquals(isoMs, p.resolvedTargetMs())
@@ -54,7 +54,7 @@ class TimerUnitTest {
             action = "create", timerId = "t1",
             length = 300L,
             completeTime = null, completeTimeInMs = null,
-            message = "", link = "", linkText = "link",
+            message = "", link = "", linkText = "Open link",
             signature = "", timestamp = 0L, nonce = "n3",
         )
         val target = p.resolvedTargetMs()!!
@@ -67,7 +67,7 @@ class TimerUnitTest {
         val p = WebhookPayload(
             action = "create", timerId = null,
             length = null, completeTime = null, completeTimeInMs = null,
-            message = "", link = "", linkText = "link",
+            message = "", link = "", linkText = "Open link",
             signature = "", timestamp = 0L, nonce = "n4",
         )
         assertNull(p.resolvedTargetMs())
@@ -89,7 +89,7 @@ class TimerUnitTest {
         val payload = WebhookPayload(
             action = "create", timerId = "abc",
             length = 60L, completeTime = null, completeTimeInMs = 1_000_000L,
-            message = "test", link = "https://x.com", linkText = "link",
+            message = "test", link = "https://x.com", linkText = "Open link",
             signature = "", timestamp = 1_700_000_000_000L, nonce = "uuid-123",
         )
         val secret = "my-secret"
@@ -103,7 +103,7 @@ class TimerUnitTest {
         val payload = WebhookPayload(
             action = "create", timerId = "abc",
             length = null, completeTime = null, completeTimeInMs = 1_000_000L,
-            message = "test", link = "", linkText = "link",
+            message = "test", link = "", linkText = "Open link",
             signature = "", timestamp = 1_700_000_000_000L, nonce = "uuid-456",
         )
         val sig = SignatureVerifier.computeSignature("correct-secret", payload)
@@ -116,7 +116,7 @@ class TimerUnitTest {
         val payload = WebhookPayload(
             action = "create", timerId = "abc",
             length = null, completeTime = null, completeTimeInMs = 1_000_000L,
-            message = "original", link = "", linkText = "link",
+            message = "original", link = "", linkText = "Open link",
             signature = "", timestamp = 1_700_000_000_000L, nonce = "uuid-789",
         )
         val sig = SignatureVerifier.computeSignature("secret", payload)

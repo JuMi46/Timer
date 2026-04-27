@@ -11,6 +11,7 @@ data class TimerItem(
     val state: TimerState,
     val createdAt: Long,
     val pausedRemainingMs: Long? = null,
+    val editable: Boolean = true,
 ) {
     val remainingMs: Long get() = when {
         state == TimerState.PAUSED && pausedRemainingMs != null -> pausedRemainingMs

@@ -45,7 +45,7 @@ class AlarmReceiver : BroadcastReceiver() {
                     timerId = timerId,
                     label = timer?.label ?: "",
                     link = timer?.link ?: "",
-                    linkText = timer?.linkText ?: "link",
+                    linkText = timer?.linkText ?: "Open link",
                     fullScreenPendingIntent = fullScreenPendingIntent,
                 )
 

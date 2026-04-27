@@ -24,8 +24,9 @@ class TimerRepository(private val context: Context) {
         targetTimeMs: Long,
         label: String = "",
         link: String = "",
-        linkText: String = "link",
+        linkText: String = "Open link",
         timerId: String? = null,
+        editable: Boolean = true,
     ): TimerItem {
         val id = UUID.randomUUID().toString()
         val assignedTimerId = timerId ?: UUID.randomUUID().toString()
@@ -39,6 +40,7 @@ class TimerRepository(private val context: Context) {
             originalDurationMs = durationMs,
             state = TimerState.RUNNING.name,
             createdAt = System.currentTimeMillis(),
+            editable = editable,
         )
         dao.upsert(entity)
         scheduler.schedule(id, targetTimeMs)
@@ -63,6 +65,7 @@ class TimerRepository(private val context: Context) {
                 link = link,
                 linkText = linkText,
                 state = TimerState.RUNNING.name,
+                editable = false,
             )
             dao.upsert(updated)
             scheduler.cancel(existing.id)
@@ -75,6 +78,7 @@ class TimerRepository(private val context: Context) {
                 link = link,
                 linkText = linkText,
                 timerId = timerId,
+                editable = false,
             )
         }
     }
@@ -151,5 +155,6 @@ class TimerRepository(private val context: Context) {
         state = TimerState.valueOf(state),
         createdAt = createdAt,
         pausedRemainingMs = pausedRemainingMs,
+        editable = editable,
     )
 }

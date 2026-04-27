@@ -14,6 +14,7 @@ data class TimerEntity(
     val originalDurationMs: Long,
     val state: String,   // TimerState name
     val createdAt: Long,
-    val pausedRemainingMs: Long? = null // new field for pause support
+    val pausedRemainingMs: Long? = null, // new field for pause support
+    val editable: Boolean = true // new field, default true for in-app timers
 )
 

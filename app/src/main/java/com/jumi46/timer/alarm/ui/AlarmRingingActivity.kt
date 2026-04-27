@@ -125,7 +125,7 @@ class AlarmRingingActivity : ComponentActivity() {
                             AlarmRingingScreen(
                                 label = timer?.label ?: "Timer",
                                 link = timer?.link ?: "",
-                                linkText = timer?.linkText ?: "link",
+                                linkText = timer?.linkText ?: "Open link",
                                 onDismiss = {
                                     localDismissed = true
                                     dismissedByUser = true
@@ -222,7 +222,7 @@ private fun AlarmRingingScreen(
             )
             if (link.isNotBlank()) {
                 OutlinedButton(onClick = { onOpenLink(link) }) {
-                    Text(linkText.ifBlank { "link" })
+                    Text(linkText.ifBlank { "Open link" })
                 }
             }
             Button(

@@ -23,7 +23,7 @@ class TimerViewModel(app: Application) : AndroidViewModel(app) {
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 30)
 
     private val linkButtonText: StateFlow<String> =
-        settingsStore.settings.map { it.linkButtonText }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "link")
+        settingsStore.settings.map { it.linkButtonText }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), "Open link")
 
     // Expose last timer value flows
     val lastTimerHours = settingsStore.lastTimerHours.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
